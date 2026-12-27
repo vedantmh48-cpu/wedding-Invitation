@@ -11,7 +11,6 @@ export default function PageThree({ onReplay }) {
       <motion.p className="eyebrow" variants={rise} custom={.3}>WITH JOY IN OUR HEARTS</motion.p>
       <motion.h1 className="section-title venue-title" variants={rise} custom={.4}>The Wedding<br /><em>Venue</em></motion.h1>
       <motion.div className="venue-card" variants={{ hidden: { opacity: 0, scale: .92 }, show: { opacity: 1, scale: 1, transition: { delay: .7, duration: .75, ease: [.2, .8, .2, 1] } } }}>
-        <div className="venue-icon"><MapPin size={19} strokeWidth={1.5} /></div>
         <p className="venue-name">Magalam Resort</p>
         <div className="fine-line" />
         <p className="venue-address">{address}</p>
