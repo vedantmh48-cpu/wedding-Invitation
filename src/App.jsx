@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Volume2 } from 'lucide-react'
 import FloatingParticles from './components/FloatingParticles'
 import PageOne from './components/PageOne'
 import PageTwo from './components/PageTwo'
@@ -17,39 +17,45 @@ export default function App() {
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState(1)
   const [showGate, setShowGate] = useState(true)
+  const [audioNeedsGesture, setAudioNeedsGesture] = useState(false)
+  const [audioError, setAudioError] = useState(false)
   const audioRef = useRef(null)
+  const audioStartedRef = useRef(false)
+  const audioStartingRef = useRef(false)
   useEffect(() => {
     const timer = window.setTimeout(() => setShowGate(false), 3550)
     return () => window.clearTimeout(timer)
   }, [])
-  useEffect(() => {
+  const tryStartAudio = useCallback(() => {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || audioStartedRef.current || audioStartingRef.current) return
 
-    let started = false
-    let starting = false
-    const resumePlayback = () => {
-      if (started || starting) return
-      starting = true
-      audio.play().then(() => {
-        started = true
-        document.removeEventListener('pointerdown', resumePlayback, true)
-        document.removeEventListener('keydown', resumePlayback, true)
-      }).catch((error) => {
-        starting = false
-        if (error.name !== 'NotAllowedError') console.error('Unable to play invitation audio:', error)
-      })
-    }
-
+    audioStartingRef.current = true
+    audio.play().then(() => {
+      audioStartedRef.current = true
+      setAudioNeedsGesture(false)
+    }).catch((error) => {
+      if (error.name === 'NotAllowedError') {
+        setAudioNeedsGesture(true)
+      } else {
+        setAudioError(true)
+        console.error('Unable to play invitation audio:', error)
+      }
+    }).finally(() => {
+      audioStartingRef.current = false
+    })
+  }, [])
+  useEffect(() => {
+    const resumePlayback = () => tryStartAudio()
     document.addEventListener('pointerdown', resumePlayback, true)
     document.addEventListener('keydown', resumePlayback, true)
-    resumePlayback()
+    tryStartAudio()
 
     return () => {
       document.removeEventListener('pointerdown', resumePlayback, true)
       document.removeEventListener('keydown', resumePlayback, true)
     }
-  }, [])
+  }, [tryStartAudio])
   const navigate = (next) => { setDirection(next > page ? 1 : -1); setPage(next) }
   const Page = pages[page]
   return <main className="app-shell">
@@ -57,6 +63,8 @@ export default function App() {
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <div className="invitation-frame">
       <div className="story-progress" aria-label={`Page ${page + 1} of 3`}>{pages.map((_, i) => <span key={i} className={i <= page ? 'active' : ''} />)}</div>
+      {audioNeedsGesture && !showGate && <button className="music-start-button" onClick={tryStartAudio}><Volume2 size={14} /> Tap to play music</button>}
+      {audioError && !showGate && <p className="music-error" role="alert">Music couldn’t be loaded. Please reload the invitation.</p>}
       {page > 0 && <button className="back-button" onClick={() => navigate(page - 1)} aria-label="Go back"><ArrowLeft size={15} /> <span>Back</span></button>}
       <FloatingParticles />
       <AnimatePresence mode="wait" custom={direction}>
