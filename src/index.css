@@ -19,8 +19,8 @@ button { color: inherit; }
 .scene-one { background-image: url('/images/namenew.png'); background-position: center center; }.scene-two { background-image: url('/images/date.png'); background-position: center center; }.scene-three { background-image: url('/images/add.png'); background-position: center center; }
 .scene-copy { position: absolute; z-index: 2; left: 8%; right: 8%; text-align: center; }
 .invitation-copy { top: 20%; bottom: 32%; display: flex; align-items: center; flex-direction: column; justify-content: center; }
-.blessing { margin: 8px 0 5px; color: #8b5e34; font-family: 'Noto Serif Devanagari', serif; font-size: clamp(11px, 3.2vw, 13px); line-height: 1.35; text-shadow: 0 1px 8px #e6b96888; }
-.page-one-title { margin: 1px 0 6px; color: #512b2b; font-size: clamp(19px, 5.5vw, 24px); font-weight: 600; line-height: 1.02; letter-spacing: .02em; }
+.blessing { margin: 8px 0 0; color: #8b5e34; font-family: 'Noto Serif Devanagari', serif; font-size: clamp(11px, 3.2vw, 13px); line-height: 1.35; text-shadow: 0 1px 8px #e6b96888; }
+.page-one-title { margin: 0 0 6px; color: #512b2b; font-size: clamp(19px, 5.5vw, 24px); font-weight: 600; line-height: 1.02; letter-spacing: .02em; }
 .intro { max-width: 270px; margin: 0 auto 7px; font-size: clamp(10px, 3vw, 13px); line-height: 1.18; font-weight: 500; }
 .couple-block { display: flex; align-items: center; flex-direction: column; }
 .name-script { margin: 0 0 1px; color: #8b5e34; font-family: 'Great Vibes', cursive; font-size: clamp(30px, 8.5vw, 38px); line-height: 1; text-shadow: 0 1px 1px #fff6e6; }

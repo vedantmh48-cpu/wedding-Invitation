@@ -14,7 +14,7 @@ export default function PageOne({ onNext }) {
         <p className="family">Daughter of Mrs. Bhavna Vaghela<br />and Late Mr. Balubhai Vaghela</p>
         <div className="weds"><span /> <i>Weds</i> <span /></div>
         <p className="name-script">Vipul</p>
-        <p className="family">Son of Mrs. Chetna Rathod<br />and Mr. Praful Rathode</p>
+        <p className="family">Son of Mrs. Chetna Rathode<br />and Mr. Praful Rathode</p>
       </motion.div>
     </motion.div>
     <motion.button className="gold-button invitation-button" initial="hidden" animate="show" variants={rise} custom={2.2} onClick={onNext}>
