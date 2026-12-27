@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import FloatingParticles from './components/FloatingParticles'
@@ -17,13 +17,43 @@ export default function App() {
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState(1)
   const [showGate, setShowGate] = useState(true)
+  const audioRef = useRef(null)
   useEffect(() => {
     const timer = window.setTimeout(() => setShowGate(false), 3550)
     return () => window.clearTimeout(timer)
   }, [])
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    let started = false
+    let starting = false
+    const resumePlayback = () => {
+      if (started || starting) return
+      starting = true
+      audio.play().then(() => {
+        started = true
+        document.removeEventListener('pointerdown', resumePlayback, true)
+        document.removeEventListener('keydown', resumePlayback, true)
+      }).catch((error) => {
+        starting = false
+        if (error.name !== 'NotAllowedError') console.error('Unable to play invitation audio:', error)
+      })
+    }
+
+    document.addEventListener('pointerdown', resumePlayback, true)
+    document.addEventListener('keydown', resumePlayback, true)
+    resumePlayback()
+
+    return () => {
+      document.removeEventListener('pointerdown', resumePlayback, true)
+      document.removeEventListener('keydown', resumePlayback, true)
+    }
+  }, [])
   const navigate = (next) => { setDirection(next > page ? 1 : -1); setPage(next) }
   const Page = pages[page]
   return <main className="app-shell">
+    <audio ref={audioRef} src={`${import.meta.env.BASE_URL}images/sajna.mp3`} preload="auto" />
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <div className="invitation-frame">
       <div className="story-progress" aria-label={`Page ${page + 1} of 3`}>{pages.map((_, i) => <span key={i} className={i <= page ? 'active' : ''} />)}</div>

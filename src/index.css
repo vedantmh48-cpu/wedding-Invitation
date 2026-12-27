@@ -18,7 +18,7 @@ button { color: inherit; }
 .scene::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,248,235,.08) 5%, rgba(255,249,238,.22) 34%, rgba(255,248,236,.18) 67%, rgba(255,244,225,.05)); pointer-events: none; }
 .scene-one { background-image: url('/images/namenew.png'); background-position: center center; }.scene-two { background-image: url('/images/date.png'); background-position: center center; }.scene-three { background-image: url('/images/add.png'); background-position: center center; }
 .scene-copy { position: absolute; z-index: 2; left: 8%; right: 8%; text-align: center; }
-.invitation-copy { top: 23%; bottom: 29%; display: flex; align-items: center; flex-direction: column; justify-content: center; }
+.invitation-copy { top: 20%; bottom: 32%; display: flex; align-items: center; flex-direction: column; justify-content: center; }
 .blessing { margin: 8px 0 5px; color: #8b5e34; font-family: 'Noto Serif Devanagari', serif; font-size: clamp(11px, 3.2vw, 13px); line-height: 1.35; text-shadow: 0 1px 8px #e6b96888; }
 .page-one-title { margin: 1px 0 6px; color: #512b2b; font-size: clamp(19px, 5.5vw, 24px); font-weight: 600; line-height: 1.02; letter-spacing: .02em; }
 .intro { max-width: 270px; margin: 0 auto 7px; font-size: clamp(10px, 3vw, 13px); line-height: 1.18; font-weight: 500; }
@@ -48,6 +48,6 @@ button { color: inherit; }
 .gate-door { position: absolute; top: 0; bottom: 0; width: 50%; background-image: url('/images/door.png'); background-repeat: no-repeat; background-size: auto 100%; transform-style: preserve-3d; backface-visibility: hidden; box-shadow: 0 0 24px #4d2a1838; }
 .gate-door-left { left: 0; transform-origin: left center; background-position: 18% center; border-right: 1px solid #b87935; }.gate-door-right { right: 0; transform-origin: right center; background-position: 82% center; border-left: 1px solid #b87935; }
 @media (min-width: 600px) { .invitation-frame { border-radius: 4px; } }
-@media (max-height: 700px) { .invitation-copy { top: 27%; bottom: 27%; transform: scale(.9); transform-origin: center; }.date-copy { top: 9%; bottom: 28%; transform: scale(.92); transform-origin: center; }.venue-copy { top: -8%; bottom: 40%; transform: scale(.92); transform-origin: center; } }
+@media (max-height: 700px) { .invitation-copy { top: 24%; bottom: 30%; transform: scale(.9); transform-origin: center; }.date-copy { top: 9%; bottom: 28%; transform: scale(.92); transform-origin: center; }.venue-copy { top: -8%; bottom: 40%; transform: scale(.92); transform-origin: center; } }
 @media (max-width: 599px) { .venue-copy { top: -7%; bottom: 43%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
