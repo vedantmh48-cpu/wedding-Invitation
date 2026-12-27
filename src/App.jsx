@@ -53,7 +53,7 @@ export default function App() {
   const navigate = (next) => { setDirection(next > page ? 1 : -1); setPage(next) }
   const Page = pages[page]
   return <main className="app-shell">
-    <audio ref={audioRef} src={`${import.meta.env.BASE_URL}images/sajna.mp3`} preload="auto" />
+    <audio ref={audioRef} src={`${import.meta.env.BASE_URL}images/sajna.mp3`} autoPlay preload="auto" />
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <div className="invitation-frame">
       <div className="story-progress" aria-label={`Page ${page + 1} of 3`}>{pages.map((_, i) => <span key={i} className={i <= page ? 'active' : ''} />)}</div>
