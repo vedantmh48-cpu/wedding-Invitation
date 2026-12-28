@@ -14,7 +14,7 @@ button { color: inherit; }
 .ambient-one { top: -18%; left: 4%; background: #f9d9b4; }.ambient-two { bottom: -20%; right: 0; background: #d9bfa3; }
 .invitation-frame { isolation: isolate; position: relative; width: min(100vw, 430px); height: min(100vh, 960px); height: min(100dvh, 960px); overflow: hidden; background: #f6e8d5; box-shadow: 0 22px 70px #67462a2b; }
 .page-layer, .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-.scene { overflow: hidden; background-position: center; background-size: cover; }
+.scene { overflow: hidden; background-position: center; background-size: cover; color: #3e2723; }
 .scene::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,248,235,.08) 5%, rgba(255,249,238,.22) 34%, rgba(255,248,236,.18) 67%, rgba(255,244,225,.05)); pointer-events: none; }
 .scene-one { background-image: url('/images/namenew.png'); background-position: center center; }.scene-two { background-image: url('/images/date.png'); background-position: center center; }.scene-three { background-image: url('/images/add.png'); background-position: center center; }
 .scene-copy { position: absolute; z-index: 2; left: 8%; right: 8%; text-align: center; }
